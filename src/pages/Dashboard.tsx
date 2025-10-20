@@ -21,18 +21,12 @@ const Dashboard = () => {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    // Verificar se está autenticado
-    if (!authService.isAuthenticated()) {
-      navigate('/');
-      return;
-    }
-
-    // Verificar se é admin
+    // Verificar se é admin (a verificação de autenticação já é feita pelo ProtectedRoute)
     const user = authService.getUser();
     if (user?.isAdmin) {
       setIsAdmin(true);
     }
-  }, [navigate]);
+  }, []);
 
   const renderPage = () => {
     switch (currentPage) {
